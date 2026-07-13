@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilhan's Webseite</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --card-bg: #f5f5f7;
+    --border: #e0e0e0;
+    --accent: #b35400;
+    --code-bg: #2d2d2d;
+    --code-fg: #f2f2f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c;
+      --fg: #f0f0f0;
+      --muted: #a8a8a8;
+      --card-bg: #1f2227;
+      --border: #33363b;
+      --accent: #e08b3a;
+      --code-bg: #0d0e10;
+      --code-fg: #eaeaea;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+  }
+
+  header {
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+
+  section h2 {
+    font-size: 1.4rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+
+  .card p {
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+
+  code {
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ilhan's Webseite</h1>
+  <p>Meine Spielwiese zum Lernen und Ausprobieren von Claude Code</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>Was ist Claude Code?</h2>
+    <div class="card">
+      <p>Claude Code ist ein KI-gestütztes Kommandozeilen-Tool von Anthropic, das direkt in deinem Terminal läuft.
+      Es kann Code lesen, schreiben, debuggen, Tests ausführen, Git-Operationen durchführen und ganze Aufgaben
+      selbstständig erledigen — nicht nur einzelne Codeschnipsel vorschlagen.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wichtige Funktionen</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Dateien lesen &amp; bearbeiten</h3>
+        <p>Claude Code kann Dateien im Projekt direkt lesen, gezielte Änderungen vornehmen und neue Dateien anlegen.</p>
+      </div>
+      <div class="card">
+        <h3>Shell-Befehle ausführen</h3>
+        <p>Tests laufen lassen, Build-Prozesse starten, Git-Befehle ausführen — alles im Kontext deines Projekts.</p>
+      </div>
+      <div class="card">
+        <h3>Codebase verstehen</h3>
+        <p>Durchsucht das gesamte Repository, um Zusammenhänge zwischen Dateien zu erkennen, bevor Änderungen gemacht werden.</p>
+      </div>
+      <div class="card">
+        <h3>Subagents</h3>
+        <p>Spezialisierte Agenten können für Teilaufgaben gestartet werden (z. B. Recherche, Code-Review, Tests).</p>
+      </div>
+      <div class="card">
+        <h3>MCP (Model Context Protocol)</h3>
+        <p>Anbindung an externe Tools und Datenquellen wie GitHub, Datenbanken oder eigene Server.</p>
+      </div>
+      <div class="card">
+        <h3>Hooks &amp; Automatisierung</h3>
+        <p>Eigene Skripte, die automatisch bei bestimmten Ereignissen ausgeführt werden (z. B. vor jedem Commit).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Beispiele: Wie man Claude Code benutzt</h2>
+
+    <div class="card">
+      <h3>1. Claude Code starten</h3>
+      <p>Im Projektordner einfach folgenden Befehl im Terminal ausführen:</p>
+      <pre><code>claude</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>2. Eine klare, konkrete Aufgabe stellen</h3>
+      <p>Je präziser die Anweisung, desto besser das Ergebnis:</p>
+      <pre><code>Füge der Funktion "login()" eine Fehlerbehandlung
+für ungültige Passwörter hinzu und schreibe einen Test dafür.</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>3. Bestehenden Code erklären lassen</h3>
+      <pre><code>Erkläre mir, wie die Authentifizierung in diesem
+Projekt funktioniert.</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>4. Bugfixing</h3>
+      <pre><code>Der Test "test_payment.py" schlägt fehl.
+Finde die Ursache und behebe sie.</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>5. Schrittweise vorgehen bei großen Aufgaben</h3>
+      <p>Bei komplexen Änderungen lohnt es sich, Claude Code zuerst einen Plan erstellen zu lassen,
+      bevor es direkt Code schreibt:</p>
+      <pre><code>Erstelle zuerst einen Plan, wie du das Feature
+"Dark Mode" umsetzen würdest, bevor du etwas änderst.</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>6. Slash-Commands nutzen</h3>
+      <p>Claude Code bringt eingebaute Befehle mit, die mit <code>/</code> beginnen, z. B.:</p>
+      <pre><code>/init      → erstellt eine CLAUDE.md für das Projekt
+/help      → zeigt Hilfe an
+/clear     → setzt den Gesprächsverlauf zurück</code></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tipps für den Einstieg</h2>
+    <div class="card">
+      <p>• Sei konkret in deinen Anweisungen — vage Prompts führen zu vagen Ergebnissen.<br>
+      • Lass dir bei größeren Änderungen zuerst einen Plan zeigen.<br>
+      • Nutze eine <code>CLAUDE.md</code> Datei im Projekt, damit Claude Code den Kontext des Projekts kennt.<br>
+      • Überprüfe Änderungen (z. B. per <code>git diff</code>), bevor du sie committest.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Erstellt von Ilhan &middot; ClaudeCodeSchulung &middot; meine spielwiese
+</footer>
+
+</body>
+</html>
